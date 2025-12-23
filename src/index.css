@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* General/Default Theme - Clean Professional */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+
+    /* Custom Design Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(221, 83%, 53%), hsl(250, 83%, 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(221, 83%, 53%), hsl(280, 83%, 53%));
+    --gradient-dark: linear-gradient(180deg, hsl(220, 20%, 10%), hsl(220, 30%, 5%));
+    --shadow-glow: 0 0 60px hsla(221, 83%, 53%, 0.3);
+    --shadow-soft: 0 4px 20px hsla(0, 0%, 0%, 0.08);
+    
+    /* Terminal Theme Colors */
+    --terminal-bg: 120 5% 3%;
+    --terminal-text: 120 100% 50%;
+    --terminal-dim: 120 60% 35%;
+    --terminal-cursor: 120 100% 50%;
+    --terminal-prompt: 39 100% 50%;
+    
+    /* VS Code Theme Colors */
+    --vscode-bg: 220 13% 18%;
+    --vscode-sidebar: 220 13% 15%;
+    --vscode-active: 220 13% 22%;
+    --vscode-text: 0 0% 90%;
+    --vscode-comment: 120 20% 50%;
+    --vscode-keyword: 280 100% 70%;
+    --vscode-string: 30 100% 60%;
+    --vscode-function: 200 100% 70%;
+    --vscode-number: 150 100% 60%;
+    --vscode-accent: 210 100% 60%;
+    
+    /* Desktop Theme Colors */
+    --desktop-bg: 210 30% 15%;
+    --desktop-taskbar: 220 20% 12%;
+    --desktop-window: 220 15% 20%;
+    --desktop-title: 220 15% 25%;
+    --desktop-text: 0 0% 95%;
+    --desktop-accent: 207 90% 54%;
+    
+    /* Landing/Matrix Theme */
+    --matrix-bg: 120 5% 2%;
+    --matrix-text: 120 100% 50%;
+    --matrix-glow: 120 100% 40%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 240 6% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 5% 96%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 222 84% 5%;
+    --foreground: 210 40% 98%;
+    --card: 222 84% 5%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 84% 5%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 18%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 213 27% 84%;
+    --sidebar-background: 240 6% 10%;
+    --sidebar-foreground: 240 5% 96%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 16%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 4% 16%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  /* Matrix Rain Animation */
+  .matrix-bg {
+    background: hsl(var(--matrix-bg));
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Terminal Styles */
+  .terminal-container {
+    background: hsl(var(--terminal-bg));
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+    color: hsl(var(--terminal-text));
+  }
+
+  .terminal-prompt {
+    color: hsl(var(--terminal-prompt));
+  }
+
+  .terminal-cursor {
+    display: inline-block;
+    width: 10px;
+    height: 20px;
+    background: hsl(var(--terminal-cursor));
+    animation: blink 1s step-end infinite;
+  }
+
+  /* VS Code Styles */
+  .vscode-container {
+    background: hsl(var(--vscode-bg));
+    font-family: 'Fira Code', monospace;
+    color: hsl(var(--vscode-text));
+  }
+
+  .vscode-sidebar {
+    background: hsl(var(--vscode-sidebar));
+  }
+
+  .vscode-active {
+    background: hsl(var(--vscode-active));
+  }
+
+  .syntax-keyword {
+    color: hsl(var(--vscode-keyword));
+  }
+
+  .syntax-string {
+    color: hsl(var(--vscode-string));
+  }
+
+  .syntax-function {
+    color: hsl(var(--vscode-function));
+  }
+
+  .syntax-comment {
+    color: hsl(var(--vscode-comment));
+  }
+
+  .syntax-number {
+    color: hsl(var(--vscode-number));
+  }
+
+  /* Desktop Styles */
+  .desktop-container {
+    background: linear-gradient(135deg, hsl(var(--desktop-bg)), hsl(220, 40%, 8%));
+  }
+
+  .desktop-taskbar {
+    background: hsl(var(--desktop-taskbar)) / 0.95;
+    backdrop-filter: blur(10px);
+  }
+
+  .desktop-window {
+    background: hsl(var(--desktop-window));
+    border: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .desktop-titlebar {
+    background: hsl(var(--desktop-title));
+  }
+
+  /* Glowing Effects */
+  .glow-green {
+    text-shadow: 0 0 10px hsl(var(--terminal-text)), 0 0 20px hsl(var(--terminal-text)), 0 0 30px hsl(var(--terminal-text));
+  }
+
+  .glow-blue {
+    text-shadow: 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary));
+  }
+
+  /* Scan Lines Effect */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(0 0% 0% / 0.1) 2px,
+      hsl(0 0% 0% / 0.1) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* CRT Effect */
+  .crt-effect {
+    animation: flicker 0.15s infinite;
+  }
+
+  /* Typing animation */
+  .typing-effect {
+    overflow: hidden;
+    border-right: 2px solid hsl(var(--terminal-cursor));
+    white-space: nowrap;
+    animation: typing 2s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  }
+
+  .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-effect {
+    background: hsl(var(--background) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+}
+
+/* Keyframes */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: hsl(var(--terminal-cursor)); }
+}
+
+@keyframes flicker {
+  0% { opacity: 0.97; }
+  50% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.5); }
+  50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.8); }
+}
+
+@keyframes matrix-fall {
+  0% { transform: translateY(-100%); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground) / 0.5);
+}
+
+/* Terminal scrollbar */
+.terminal-container::-webkit-scrollbar-track {
+  background: hsl(var(--terminal-bg));
+}
+
+.terminal-container::-webkit-scrollbar-thumb {
+  background: hsl(var(--terminal-dim));
+}
